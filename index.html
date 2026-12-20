@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#161811" />
+    <title>BRAWL • Wildwood Arena</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body data-mode="menu">
+    <canvas
+      id="arena"
+      aria-label="Bram Copperfell versus Briarback in the Wildwood arena"
+    ></canvas>
+    <div class="shade"></div>
+    <div id="loading" role="status">Entering the Wildwood…</div>
+    <main hidden id="ui">
+      <section id="menu">
+        <div class="top">
+          <button id="sound" aria-label="Toggle sound">♫</button
+          ><button id="settings" aria-label="Settings">⚙</button>
+        </div>
+        <header>
+          <div class="crest"><i></i><img src="/mark.svg" alt="" /><i></i></div>
+          <h1>BRAWL</h1>
+          <div class="sub">WILDWOOD ARENA</div>
+        </header>
+        <div id="launch">
+          <div id="difficulty">
+            <button aria-label="Easier" id="prev">‹</button
+            ><span id="level" aria-label="Difficulty">Normal</span
+            ><button aria-label="Harder" id="next">›</button>
+          </div>
+          <button class="fight" id="play"><span>⚔</span> Fight</button>
+          <button id="controls"><b>⌨</b> Controls</button>
+        </div>
+        <footer>
+          <span id="record"></span
+          ><button id="screen" aria-label="Toggle fullscreen">⛶</button>
+        </footer>
+      </section>
+      <section id="battle" hidden>
+        <div class="hud">
+          <div id="bram" class="fighter"></div>
+          <div class="time">
+            <span id="clock">60</span><small id="round"></small>
+          </div>
+          <div id="briar" class="fighter"></div>
+        </div>
+        <button id="pause" aria-label="Pause">Ⅱ</button>
+        <div id="banner" aria-live="polite"></div>
+        <div id="warning"></div>
+        <div id="tips">
+          A D &nbsp; Move　 Space &nbsp; Jump　 J &nbsp; Strike　 K &nbsp;
+          Heavy　 L &nbsp; Block　 Shift &nbsp; Dodge
+        </div>
+        <div id="touch">
+          <div>
+            <button data-key="left">◀</button
+            ><button data-key="right">▶</button>
+          </div>
+          <div class="actions">
+            <button data-key="jump">Jump</button
+            ><button data-key="dodge">Dodge</button
+            ><button data-key="block">Block</button
+            ><button data-key="light">Strike</button
+            ><button data-key="heavy">Heavy</button>
+          </div>
+        </div>
+      </section>
+      <dialog id="panel">
+        <h2 id="heading"></h2>
+        <div id="instructions">
+          <p><kbd>A D</kbd> or <kbd>← →</kbd> Move <em>Left stick</em></p>
+          <p><kbd>Space</kbd> Jump <em>A</em></p>
+          <p><kbd>J</kbd> Quick strike <em>X</em></p>
+          <p><kbd>K</kbd> Heavy chop <em>Y</em></p>
+          <p><kbd>L</kbd> Hold guard <em>LB</em></p>
+          <p><kbd>Shift</kbd> Dodge back <em>B</em></p>
+          <p><kbd>Esc</kbd> Pause <em>Start</em></p>
+          <aside>
+            Hold forward and jump to flip over a charge. Strike from behind
+            before Briarback recovers. First to two rounds wins.
+          </aside>
+        </div>
+        <div id="options">
+          <label
+            >Music <input type="range" min="0" max="100" id="music" /></label
+          ><label
+            >Effects
+            <input type="range" min="0" max="100" id="effects" /></label
+          ><label>Reduce motion <input type="checkbox" id="reduce" /></label
+          ><label
+            >Controller vibration <input type="checkbox" id="rumble"
+          /></label>
+        </div>
+        <p id="summary"></p>
+        <button class="fight" id="confirm">Back</button
+        ><button id="home">Main menu</button>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

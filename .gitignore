@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.zip
+*.blend*
+*.log
+.DS_Store
+playwright-report/
+test-results/
+docs/*.mp4
